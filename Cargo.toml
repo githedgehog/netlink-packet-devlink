@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+[package]
+name = "netlink-packet-devlink"
+version = "0.1.0"
+edition = "2021"
+homepage = "https://github.com/rust-netlink/netlink-packet-devlink"
+keywords = ["netlink", "linux", "devlink"]
+license = "MIT"
+readme = "README.md"
+description = "netlink packet types for the devlink generic netlink family"
+rust-version = "1.71"
+
+[dependencies]
+netlink-packet-core = "0.8"
+netlink-packet-generic = "0.4"
+bolero-generator = { version = "0.13", default-features = false, features = [
+    "alloc",
+], optional = true }
+
+[features]
+default = []
+# Derives `bolero_generator::TypeGenerator` on the public message and attribute
+# types, for round-trip property testing.
+bolero = ["dep:bolero-generator"]
+
+[dev-dependencies]
+bolero = "0.13"
+futures = "0.3"
+genetlink = { version = "0.2", path = "../genetlink" }
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread"] }
