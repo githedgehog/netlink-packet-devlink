@@ -53,9 +53,11 @@ pub mod trap_metadata;
 
 mod message;
 
-pub use self::bitfield32::{bit_of, Bitfield32};
-pub use self::message::{DevlinkCmd, DevlinkMessage};
-pub use self::nlas::DevlinkAttr;
-pub use self::port_function::{FnCaps, FnOpState, FnState, PortFunctionAttr};
-pub use self::stats::StatsAttr;
-pub use self::trap_metadata::TrapMetadataAttr;
+pub use self::{
+    bitfield32::{bit_of, Bitfield32},
+    message::{DevlinkCmd, DevlinkMessage},
+    nlas::DevlinkAttr,
+    port_function::{FnCaps, FnOpState, FnState, PortFunctionAttr},
+    stats::StatsAttr,
+    trap_metadata::TrapMetadataAttr,
+};

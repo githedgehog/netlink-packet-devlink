@@ -16,10 +16,10 @@
 //! [`crate::DevlinkAttr`] does not merely mislabel them, it tries to read a
 //! `u64` as a NUL-terminated string.
 //!
-//! The kernel writes the counters with `nla_put_u64_64bit(.., DEVLINK_ATTR_PAD)`,
-//! so a zero-length attribute of kind 61 -- a value from the *main* namespace,
-//! used purely as alignment padding -- appears among them. It has no meaning
-//! and falls through to [`StatsAttr::Other`].
+//! The kernel writes the counters with `nla_put_u64_64bit(..,
+//! DEVLINK_ATTR_PAD)`, so a zero-length attribute of kind 61 -- a value from
+//! the *main* namespace, used purely as alignment padding -- appears among
+//! them. It has no meaning and falls through to [`StatsAttr::Other`].
 
 use netlink_packet_core::{
     parse_u64, DecodeError, DefaultNla, Nla, NlaBuffer, Parseable,
